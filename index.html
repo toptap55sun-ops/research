@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>กลุ่มงานวิจัยและพัฒนา โรงพยาบาลร้อยเอ็ด</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+<!-- =======================================================
+ Executive Information Center
+======================================================= -->
+
+<div class="floating-glass">
+
+    <button onclick="openExecutive()">
+        <i class="fa-solid fa-building-columns"></i>
+        <span>วิสัยทัศน์และพันธกิจ</span>
+    </button>
+
+</div>
+
+<div id="executivePopup" class="executive-popup">
+
+    <div class="executive-card">
+
+        <span class="popup-close"
+        onclick="closeExecutive()">
+
+            &times;
+
+        </span>
+
+        <div class="popup-header">
+
+            <h2>
+
+                กลุ่มงานวิจัยและพัฒนาการพยาบาล
+
+            </h2>
+
+            <p>
+
+                Department of Nursing Research and Development
+
+            </p>
+
+        </div>
+
+        <!-- TAB -->
+
+        <div class="tab-menu">
+
+            <button class="tab-btn active"
+            onclick="showExecutive(event,'vision')">
+
+                👁️ วิสัยทัศน์
+
+            </button>
+
+            <button class="tab-btn"
+            onclick="showExecutive(event,'mission')">
+
+                🎯 พันธกิจ
+
+            </button>
+
+            <button class="tab-btn"
+            onclick="showExecutive(event,'core')">
+
+                💎 ค่านิยม
+
+            </button>
+
+            <button class="tab-btn"
+            onclick="showExecutive(event,'strategy')">
+
+                📈 ยุทธศาสตร์
+
+            </button>
+
+        </div>
+
+        <!-- วิสัยทัศน์ -->
+
+        <div id="vision" class="tab-content active">
+
+            <h3>วิสัยทัศน์</h3>
+
+            <p>
+
+                เป็นองค์กรพยาบาลชั้นนำระดับประเทศ
+                ที่มีคุณภาพและมาตรฐานการพยาบาล
+                ในระดับสากล
+
+            </p>
+
+        </div>
+
+        <!-- พันธกิจ -->
+
+        <div id="mission" class="tab-content">
+
+            <h3>พันธกิจ</h3>
+<li>
+
+<div class="search-icon"
+onclick="openSearch()">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</div>
+
+</li>
+            <ul>
+
+                <li>พัฒนาระบบบริการพยาบาลให้มีคุณภาพและมาตรฐานระดับสากล</li>
+
+                <li>พัฒนาเครือข่ายการพยาบาลทั้งระดับปฐมภูมิและทุติยภูมิ</li>
+
+                <li>พัฒนาศักยภาพบุคลากรด้านการพยาบาล</li>
+
+                <li>สร้างองค์กรแห่งการเรียนรู้
+                มีคุณธรรม และธรรมาภิบาล</li>
+
+            </ul>
+
+        </div>
+
+        <!-- Core -->
+
+        <div id="core" class="tab-content">
+
+            <h3>ค่านิยม</h3>
+
+            <h2 style="color:#0057b8">
+
+                MOPH NURSES Safety
+
+            </h2>
+
+            <p>
+
+                มุ่งมั่นคุณภาพ
+                พัฒนานวัตกรรม
+                บริการด้วยหัวใจ
+                ทำงานเป็นทีม
+                ยึดผู้ป่วยเป็นศูนย์กลาง
+
+            </p>
+
+        </div>
+
+        <!-- Strategy -->
+
+        <div id="strategy" class="tab-content">
+
+            <h3>ยุทธศาสตร์</h3>
+
+            <ul>
+
+                <li>SO ยกระดับคุณภาพการพยาบาลสู่ความเป็นเลิศ</li>
+
+                <li>ST พัฒนามาตรฐานบริการอย่างต่อเนื่อง</li>
+
+                <li>WO พัฒนาศูนย์การเรียนรู้และงานวิจัย</li>
+
+                <li>WT พัฒนาระบบ Digital Nursing</li>
+
+                <li>WT ธรรมาภิบาลและองค์กรคุณภาพ</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= SEARCH ================= -->
+
+<div class="search-icon" onclick="openSearch()">
+    <i class="fa-solid fa-magnifying-glass"></i>
+</div>
+
+<div id="searchPopup" class="search-popup">
+
+    <span class="close-search" onclick="closeSearch()">&times;</span>
+
+    <div class="search-box-popup">
+
+        <h2>ค้นหาข้อมูล</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="พิมพ์คำที่ต้องการค้นหา..."
+        >
+
+        <div id="searchResult"></div>
+
+    </div>
+
+</div>
+<!-- ข่าวประชาสัมพันธ์ -->
+<div id="newsPopup" class="news-popup">
+
+  <div class="news-popup-box">
+
+    <span class="close-news" onclick="closeNews()">&times;</span>
+
+    <h2>📢 ข่าวประชาสัมพันธ์</h2>
+
+    <h3>National Nursing Innovation Conference 2026</h3>
+
+    <img src="images/news-conference-2026.jpg" alt="Conference">
+
+    <div class="news-btns">
+        <button onclick="closeNews()">ปิด</button>
+    </div>
+
+  </div>
+
+</div>
+<body>
+
+<!-- Header -->
+
+<header class="top-header">
+
+<div class="container">
+
+    <div class="title" style="margin-left:0; padding-left:0;">
+        <h1>กลุ่มงานวิจัยและพัฒนาการพยาบาล</h1>
+        <h2>โรงพยาบาลร้อยเอ็ด</h2>
+        <p>Department of Nursing Research and Development, Roi-et Hospital</p>
+    </div>
+
+    <div class="header-right">
+        <img src="images/header.jpg">
+    </div>
+
+</div>
+</div>
+
+</header>
+
+<!-- Menu -->
+
+<nav class="navbar">
+
+<ul>
+
+<li><a href="#">หน้าหลัก</a></li>
+
+<li><a href="#">ข่าวประชาสัมพันธ์</a></li>
+
+<li><a href="#">ผลงานวิจัย</a></li>
+
+<li><a href="#">อบรม</a></li>
+
+<li><a href="#">ดาวน์โหลด</a></li>
+
+<li><a href="#">ติดต่อเรา</a></li>
+
+</ul>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+<!-- ประชาสัมพันธ์ -->
+
+</footer>
+    <div class="phone">
+        <img src="images/phone.png" alt="LINE OA">
+    </div>
+
+    <section class="slider">
+
+        <div class="slides fade">
+            <img src="images/slide1.jpg" alt="">
+        </div>
+
+        <div class="slides fade">
+            <img src="images/slide2.jpg" alt="">
+        </div>
+
+        <div class="slides fade">
+            <img src="images/slide3.jpg" alt="">
+        </div>
+
+        <a class="prev" onclick="plusSlides(-1)">❮</a>
+        <a class="next" onclick="plusSlides(1)">❯</a>
+
+    </section>
+
+</section>
+
+<div class="dots">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+</div>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+<!-- Statistics -->
+
+<section class="statistics">
+
+<div class="container">
+
+<div class="card">
+<i class="fa-solid fa-microscope"></i>
+<h2>156</h2>
+<p>ผลงานวิจัย</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-user-doctor"></i>
+<h2>85</h2>
+<p>นักวิจัย</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-graduation-cap"></i>
+<h2>42</h2>
+<p>อบรม/สัมมนา</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-download"></i>
+<h2>120</h2>
+<p>เอกสารดาวน์โหลด</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ข่าวประชาสัมพันธ์ -->
+
+<section class="news">
+
+    <div class="section-title">
+        <h2>📢 ข่าวประชาสัมพันธ์</h2>
+        <p>Research & Development News</p>
+    </div>
+
+    <div class="news-grid">
+
+        <div class="news-card" onclick="openNewsPopup()">
+
+            <img src="images/news-conference-2026.jpg">
+
+            <h3>
+                National Nursing Innovation Conference 2026
+            </h3>
+
+            <p>
+                พลิกโฉมการพยาบาลด้วยงานวิจัย นวัตกรรม และ AI
+            </p>
+
+            <button>
+                อ่านรายละเอียด
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+</section>
+
+<!-- บริการ -->
+
+<section class="services">
+
+<div class="section-title">
+
+<h2>บริการด่วน</h2>
+
+</div>
+
+<div class="service-grid">
+
+<div class="service">
+<i class="fa-solid fa-file-circle-plus"></i>
+<p>ส่งโครงการวิจัย</p>
+</div>
+
+<div class="service">
+<i class="fa-solid fa-file-arrow-down"></i>
+<p>ดาวน์โหลด</p>
+</div>
+
+<div class="service">
+<i class="fa-solid fa-chart-line"></i>
+<p>Dashboard</p>
+</div>
+
+<div class="service">
+<i class="fa-solid fa-book"></i>
+<p>ฐานข้อมูลวิจัย</p>
+</div>
+
+<div class="service">
+<i class="fa-brands fa-line"></i>
+<p>LINE OA</p>
+</div>
+
+<div class="service">
+<i class="fa-solid fa-phone"></i>
+<p>ติดต่อเรา</p>
+</div>
+
+</div>
+
+</section>
+<!-- Footer -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="footer-left">
+
+<h2>กลุ่มงานวิจัยและพัฒนา</h2>
+
+<p>โรงพยาบาลร้อยเอ็ด</p>
+
+<p>
+Department of Nursing Research and Development
+</p>
+
+</div>
+
+<div class="footer-center">
+
+<h3>ติดต่อเรา</h3>
+
+<p>📞 043-518200 ต่อ 7105</p>
+
+<p>
+    111 ถ.รณชัยชาญยุทธ ต.ในเมือง
+    อ.เมือง จ.ร้อยเอ้ด 45000
+</p>
+
+</div>
+
+<div class="footer-right">
+
+<h3>ติดตามเรา</h3>
+
+<a href="#"><i class="fab fa-facebook"></i></a>
+
+<a href="#"><i class="fab fa-line"></i></a>
+
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+© 2026 Department of Nursing Research and Development
+Roi-et Hospital
+
+</div>
+
+</footer>
+
+<!-- Popup -->
+
+<div id="popup" class="popup">
+
+<div class="popup-content">
+
+<span class="close">&times;</span>
+
+<img src="images/banner.png" alt="Banner">
+
+<h2>📢 ข่าวประชาสัมพันธ์</h2>
+
+<p>
+ยินดีต้อนรับเข้าสู่เว็บไซต์
+กลุ่มงานวิจัยและพัฒนา
+โรงพยาบาลร้อยเอ็ด
+</p>
+
+<button onclick="closePopup()">
+
+เข้าสู่เว็บไซต์
+
+</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
